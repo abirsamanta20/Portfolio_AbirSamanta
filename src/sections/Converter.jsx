@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { parse, SAMPLE, setCell } from './edi.js'
+import { parse, SAMPLE, setCell } from '../utils/edi.js'
 
 const COLS = [['line', 'Line'], ['qty', 'Qty'], ['unit', 'Unit'], ['price', 'Price'], ['sku', 'SKU']]
 

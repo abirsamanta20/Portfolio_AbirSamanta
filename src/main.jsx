@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/archivo/wdth.css'
 import '@fontsource-variable/fraunces/opsz.css'
 import '@fontsource-variable/fraunces/opsz-italic.css'
-import './styles.css'
+import './styles/index.css'
 import App from './App.jsx'
 
 // Every load and refresh opens at the hero, even after scrolling down or following a menu link.

@@ -1,0 +1,110 @@
+/* Experience */
+.role { font-weight: 700; font-size: 19px; color: var(--blue); }
+.job { margin-top: clamp(40px, 5vw, 64px); }
+.job-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 48px; margin-bottom: 32px; }
+.job-head h3 { font-family: 'Fraunces Variable', Georgia, serif; font-size: clamp(38px, 5vw, 68px); font-weight: 620; line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+.job-role { margin-top: 12px; font-size: 23px; font-weight: 700; color: var(--blue); }
+.job-about { max-width: 44ch; margin-top: 8px; font-size: 18px; text-wrap: pretty; }
+.job-facts strong { font-size: 21px; font-weight: 720; }
+.now-badge { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 10px; padding: 5px 14px 5px 12px; border-radius: 10px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 660; }
+.now-badge::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--peach); animation: beat 2s ease-out infinite; }
+@keyframes beat { from { box-shadow: 0 0 0 0 rgb(255 158 109 / 0.8); } 70%, to { box-shadow: 0 0 0 9px rgb(255 158 109 / 0); } }
+
+.duties { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.duties .d-automation { grid-column: span 2; }
+.duties .d-requirements { grid-column: 1 / -1; }
+.duty { display: flex; flex-direction: column; justify-content: space-between; height: 100%; border-radius: 24px; overflow: hidden; background: #e6f2ff; transition: transform 0.45s var(--ease), box-shadow 0.45s; }
+.duty-text { padding: 28px 28px 22px; }
+.duty h4 { font-size: 25px; font-weight: 730; letter-spacing: -0.015em; line-height: 1.15; }
+.duty p { margin-top: 10px; text-wrap: pretty; }
+.duty-art svg { width: 100%; }
+.d-automation .duty, .d-reports .duty { background: var(--navy); color: #fff; }
+.d-automation .duty { display: grid; grid-template-columns: 1fr 1.15fr; align-items: end; }
+.d-automation .duty-text { align-self: start; padding-right: 20px; }
+.d-automation h4, .d-requirements h4 { font-size: clamp(30px, 3.2vw, 42px); letter-spacing: -0.025em; line-height: 1.05; }
+.d-automation p, .d-requirements p { margin-top: 16px; font-size: 18px; }
+.d-frontend .duty { background: var(--sky); }
+.d-requirements .duty { display: grid; grid-template-columns: 1fr 1.35fr; align-items: center; gap: 0 12px; background: var(--navy); color: #fff; }
+.d-requirements .duty-text { padding-left: clamp(28px, 3.4vw, 48px); }
+.d-requirements .duty-art { padding: 26px 0 12px; }
+.d-requirements em { display: block; margin-bottom: 0.08em; color: var(--peach); font-family: 'Fraunces Variable', Georgia, serif; font-size: clamp(54px, 6.2vw, 90px); font-weight: 560; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; }
+.d-documents .duty { background: var(--blue); color: #fff; }
+.d-bugs .duty, .d-design .duty { background: var(--peach); }
+@media (hover: hover) { .duty:hover { transform: translateY(-8px); box-shadow: 0 30px 50px -22px rgb(14 26 51 / 0.5); } }
+
+.earlier { margin-top: clamp(64px, 8vw, 112px); padding: clamp(28px, 4.5vw, 60px); border-radius: 32px; background: var(--sky); }
+.earlier .job-role { color: var(--navy); }
+.earlier-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; }
+.earlier-list li { padding: 22px 0; border-top: 2px solid var(--navy); }
+.earlier-list h4 { margin-bottom: 6px; font-size: 22px; }
+
+/* Drawings in the tiles: the resting state is the finished picture */
+.duty-art svg * { transform-box: fill-box; }
+.ex-tick { stroke-dasharray: 1; }
+.ex-run { transform-origin: left; }
+.ex-bar { transform-origin: bottom; }
+.ex-line, .ex-flow { stroke-dasharray: 1; }
+.ex-light { stroke-dasharray: 0.05 1.1; stroke-dashoffset: 0.06; }
+.ex-bit { transform-origin: center; }
+.ex-win, .ex-sheet { transform-origin: 50% 100%; transition: transform 0.7s var(--ease); }
+.ex-left { transform: translate(-44px, 14px) rotate(-7deg); }
+.ex-right { transform: translate(44px, 14px) rotate(7deg); }
+.ex-scan { transition: transform 0.7s var(--ease); }
+.ex-orb, .ex-pick { transform-origin: center; transition: transform 0.7s var(--ease); }
+@media (prefers-reduced-motion: no-preference) {
+  .in .ex-tick { animation: draw 0.4s ease calc(var(--i, 0) * 0.22s + 0.5s) backwards; }
+  .in .ex-run { animation: ex-run 0.6s ease calc(var(--i, 0) * 0.22s + 0.2s) backwards; }
+  .in .ex-bar { animation: barup 0.7s var(--ease) calc(var(--i, 0) * 70ms + 0.3s) backwards; }
+  .in .ex-light { animation: ex-light 4.500s linear 1.800s infinite; }
+  .in .ex-flow { animation: draw 1.4s ease 0.3s backwards; }
+  .in .ex-step { animation: ex-step 0.6s var(--ease) calc(var(--i, 0) * 0.3s + 0.2s) backwards; }
+  .in .ex-line { animation: draw 1.1s ease 0.8s backwards; }
+  .in .ex-card { animation: ex-card 0.9s var(--ease) 0.6s backwards; }
+  .reveal:not(.in) :is(.ex-left, .ex-right) { transform: none; }
+}
+@keyframes ex-run { from { transform: scaleX(0); } }
+@keyframes ex-run-2 { from { transform: scaleX(0); } }
+@keyframes ex-card { from { transform: translateX(-94px); } }
+@keyframes ex-card-2 { from { transform: translateX(-94px); } }
+@keyframes draw-2 { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes barup-2 { from { transform: scaleY(0.1); } }
+@keyframes ex-step { from { opacity: 0; transform: translateY(24px); } }
+@keyframes ex-light { from { stroke-dashoffset: 0.06; } to { stroke-dashoffset: -1.020; } }
+@keyframes ex-bit { from { transform: scale(0) rotate(-120deg); } }
+@keyframes ex-hop { 50% { transform: translateY(-9px); } }
+@keyframes ex-nudge { 50% { transform: translateX(var(--to)); } }
+/* The "-2" copies restart the same motion on hover */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .duty:hover .ex-tick { animation: draw-2 0.35s ease calc(var(--i, 0) * 0.16s + 0.25s) backwards; }
+  .duty:hover .ex-run { animation: ex-run-2 0.5s ease calc(var(--i, 0) * 0.16s) backwards; }
+  .duty:hover .ex-bar { animation: barup-2 0.6s var(--ease) calc(var(--i, 0) * 60ms) backwards; }
+  .duty:hover .ex-bit { animation: ex-bit 0.7s var(--ease) 0.85s backwards; }
+  .duty:hover .ex-step { animation: ex-hop 0.5s ease calc(var(--i, 0) * 0.25s); }
+  .duty:hover .ex-line { animation: draw-2 1s ease 0.2s backwards; }
+  .duty:hover .ex-card { animation: ex-card-2 0.8s var(--ease) backwards; }
+  .duty:hover .ex-left { transform: translate(-62px, 12px) rotate(-11deg); }
+  .duty:hover .ex-right { transform: translate(62px, 12px) rotate(11deg); }
+  .duty:hover .ex-scan { transform: translateY(60px); }
+  .duty:hover .ex-orb { transform: translate(10px, -8px) scale(1.150); }
+  .duty:hover .ex-pick { transform: translate(8px, 6px) scale(1.060); }
+  .duty:hover .ex-go { --to: 9px; animation: ex-nudge 0.8s ease infinite; }
+  .duty:hover .ex-back { --to: -9px; animation: ex-nudge 0.8s ease infinite; }
+}
+@media (max-width: 1000px) {
+  .duties { grid-template-columns: 1fr 1fr; }
+  .duties .d-design { grid-column: span 2; }
+  .d-design .duty { display: grid; grid-template-columns: 1fr 1fr; align-items: end; }
+  .d-design .duty-text { align-self: start; }
+}
+@media (max-width: 680px) {
+  .duties { grid-template-columns: 1fr; }
+  .duties .d-automation, .duties .d-design { grid-column: auto; }
+  .d-automation .duty, .d-design .duty, .d-requirements .duty { display: flex; }
+  .d-requirements .duty { align-items: stretch; }
+  .d-requirements .duty-text { padding: 28px 24px 8px; }
+  .d-requirements .duty-art { padding: 8px 0 14px; }
+  .d-automation .duty-art { padding-left: 24px; }
+  .duty-text { padding: 24px 24px 20px; }
+  .earlier { border-radius: 24px; }
+  .earlier-list { grid-template-columns: 1fr; }
+}

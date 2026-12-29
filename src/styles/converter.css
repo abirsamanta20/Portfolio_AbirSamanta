@@ -1,0 +1,22 @@
+/* Converter */
+.conv { display: grid; grid-template-columns: 1fr 72px 1.1fr; align-items: center; }
+.pane { align-self: stretch; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.pane label, .label { font-weight: 700; font-size: 17px; }
+.edi { background: var(--navy); color: #fff; }
+.edi textarea {
+  flex: 1; width: 100%; resize: vertical; background: none; border: 0; color: var(--sky); padding: 0; min-height: 250px;
+  font: 16px/1.75 ui-monospace, Consolas, monospace; outline-offset: 8px;
+}
+.sheet { background: #fff; }
+.sheet table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.sheet th { text-align: left; font-size: 15px; font-weight: 640; padding: 8px 10px; background: #e6f2ff; }
+.sheet td { border: 1px solid #c9dcf0; padding: 0; transition: background 0.2s; }
+.sheet td:hover { background: #f1f8ff; }
+.sheet input { width: 100%; height: 48px; border: 0; background: none; padding: 0 10px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.sheet input:focus { outline: 3px solid var(--blue); outline-offset: -2px; }
+.sheet th:last-child { width: 27%; }
+.sheet th:nth-child(4) { width: 23%; }
+.check { margin-top: auto; font-weight: 600; font-size: 16px; padding: 10px 14px; border-radius: 10px; background: #e6f2ff; transition: background 0.3s, color 0.3s; }
+.check.bad { background: #b3270d; color: #fff; }
+.flow svg { width: 40px; margin: auto; fill: none; stroke: var(--navy); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.5s var(--ease); }
+.flow.left svg { transform: rotate(180deg); }

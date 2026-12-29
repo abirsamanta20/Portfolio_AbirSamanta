@@ -1,4 +1,4 @@
-import { profile, projects, sites } from './data.js'
+import { profile, portal, projects, sites } from '../data.js'
 
 const art = {
   expense: (
@@ -61,7 +61,7 @@ function rest(e) {
   e.currentTarget.style.setProperty('--rx', '0deg')
 }
 
-function Site({ site }) {
+function Site({ site, action = 'Visit site' }) {
   const host = new URL(site.url).hostname.replace('www.', '')
   return (
     <a className="site" href={site.url} target="_blank" rel="noreferrer">
@@ -69,13 +69,13 @@ function Site({ site }) {
         <div className="bar" aria-hidden="true"><i /><i /><i /><span>{host}</span></div>
         <div className="shot">
           {site.image
-            ? <img src={site.image} width="960" height="600" loading="lazy" alt={`${site.title} home page`} />
+            ? <img src={site.image} width="960" height="600" loading="lazy" alt={site.alt || `${site.title} home page`} />
             : <div className="cover" aria-hidden="true">{site.title}</div>}
         </div>
       </div>
       <h3>{site.title}</h3>
       <p>{site.text}</p>
-      <span className="visit">Visit site <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></span>
+      <span className="visit">{action} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" /></svg></span>
     </a>
   )
 }
@@ -85,14 +85,24 @@ export default function Projects() {
     <section className="band white" id="projects">
       <div className="wrap">
         <div className="head reveal">
-          <h2>Office websites</h2>
-          <p>Live sites I worked on as a front-end developer in my job at GB Tech Service.</p>
+          <h2>Office websites and portal</h2>
+          <p>Three live websites and one portal for group insurance in the USA, from my job at GB Tech Service.</p>
         </div>
         <div className="sites">
           {sites.map((s, i) => (
             <div className="reveal" key={s.url} style={{ '--delay': `${i * 90}ms` }}><Site site={s} /></div>
           ))}
         </div>
+        <article className="portal">
+          <div className="portal-text reveal">
+            <h3>{portal.title}</h3>
+            <p>{portal.text}</p>
+            <ul>{portal.duties.map((d) => <li key={d}>{d}</li>)}</ul>
+          </div>
+          {portal.sides.map((side, i) => (
+            <div className="reveal" key={side.url} style={{ '--delay': `${(i + 1) * 90}ms` }}><Site site={side} action="Open login page" /></div>
+          ))}
+        </article>
         <div className="head reveal">
           <h2>Personal projects</h2>
           <p>Three applications, from database to interface.</p>

@@ -1,0 +1,8 @@
+/* Ticker */
+.ticker { background: var(--blue); color: #fff; overflow: hidden; height: 64px; }
+.ticker div { display: flex; width: max-content; animation: slide 36s linear infinite; }
+.ticker:hover div { animation-play-state: paused; }
+.ticker ul { display: flex; flex: none; }
+.ticker li { line-height: 64px; padding: 0 28px; font-size: 22px; font-weight: 640; font-stretch: 112%; white-space: nowrap; transition: color 0.2s; }
+.ticker li:hover { color: var(--peach); }
+@keyframes slide { to { transform: translateX(-50%); } }

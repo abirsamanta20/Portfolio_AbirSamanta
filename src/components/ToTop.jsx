@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-const FLIGHT = 900 // ms, same as the `liftoff` animation in styles.css
+const FLIGHT = 900 // ms, same as the `liftoff` animation in styles/to-top.css
 
 // A small rocket that takes the page back to the hero.
 export default function ToTop() {

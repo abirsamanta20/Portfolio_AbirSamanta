@@ -1,0 +1,19 @@
+/* Nav */
+.nav {
+  position: sticky; top: 0; z-index: 20; height: 64px; padding: 0 var(--gutter); background: var(--black); color: #fff;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.logo { font-weight: 760; font-size: 19px; text-decoration: none; display: flex; align-items: center; min-height: 44px; }
+.nav nav { display: flex; gap: 6px; }
+.nav nav a {
+  text-decoration: none; padding: 10px 14px; border-radius: 10px; font-weight: 560; font-size: 16px;
+  transition: background 0.25s, color 0.25s;
+}
+.nav nav a:hover { background: var(--navy-lit); }
+.nav nav a[aria-current] { background: var(--sky); color: var(--navy); }
+.burger { display: none; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: var(--sky); color: var(--navy); font-weight: 680; }
+.progress { position: absolute; inset: auto 0 0; height: 3px; background: var(--peach); transform-origin: left; transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+  .progress { animation: grow linear; animation-timeline: scroll(root); }
+}
+@keyframes grow { to { transform: scaleX(1); } }

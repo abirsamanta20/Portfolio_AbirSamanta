@@ -1,7 +1,7 @@
-import portrait from './assets/abir.jpg'
+import portrait from '../../assets/abir.jpg'
 import BugHunt from './BugHunt.jsx'
 import Intro from './Intro.jsx'
-import { profile } from './data.js'
+import { profile } from '../../data.js'
 
 export default function Hero() {
   return (

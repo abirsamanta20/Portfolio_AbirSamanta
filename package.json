@@ -2,11 +2,22 @@
   "name": "portfolio-abir-samanta",
   "private": true,
   "version": "1.0.0",
+  "description": "Portfolio website of Abir Samanta, QA Engineer",
+  "author": "Abir Samanta",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abirsamanta20/Portfolio_AbirSamanta.git"
+  },
   "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "node --test"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.1",
@@ -15,7 +26,11 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
     "vite": "^8.4.6"
   }
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { impact, jobs } from './data.js'
-import { duration, months, years } from './time.js'
+import { impact, jobs } from '../data.js'
+import { duration, months, years } from '../utils/time.js'
 
 // Counts up once, the first time it scrolls into view.
 function Count({ to, from = 0 }) {
@@ -26,7 +26,7 @@ function Count({ to, from = 0 }) {
   return <span ref={ref}><span className="sr">{to}</span><span aria-hidden="true">{n}</span></span>
 }
 
-// The drawings build themselves on scroll and react on hover (see .scene in styles.css).
+// The drawings build themselves on scroll and react on hover (see .scene in styles/impact.css).
 const ART = {
   web: (
     <svg viewBox="0 0 240 160">
@@ -91,6 +91,7 @@ function Company({ job }) {
         <p className="role">{job.role}</p>
         <p>{more.dates}</p>
         <p>{more.place}</p>
+        {more.about && <p className="about">{more.about}</p>}
       </div>
     </header>
   )
@@ -126,9 +127,9 @@ function GbTech() {
             <span>{before}% before</span><span>{now}% now</span>
           </div>
         </Result>
-        <Result value={<Count to={impact.portals} />} title="Web portals tested" text="Test plans and scripts designed from scratch for each one.">
+        <Result value={<Count to={impact.websites + impact.portals} />} title={`${impact.websites} websites and ${impact.portals} portal`} text="Full functionality handled on each one, including the admin and member sides of the portal.">
           <div className="portals" aria-hidden="true">
-            {Array.from({ length: impact.portals }, (_, i) => (
+            {Array.from({ length: impact.websites + impact.portals }, (_, i) => (
               <svg key={i} viewBox="0 0 96 64" style={{ '--n': i }}>
                 <rect width="96" height="64" rx="8" fill="#1c2c50" />
                 <circle cx="11" cy="10" r="2.500" fill="#a9d3ff" /><circle cx="20" cy="10" r="2.500" fill="#a9d3ff" />
@@ -140,7 +141,7 @@ function GbTech() {
         </Result>
       </ul>
       <div className="process reveal">
-        <h4>How I take a release from plan to report</h4>
+        <h4>How I take a release from requirement to report</h4>
         <ol>
           {impact.steps.map((s, i) => (
             <li key={s.name} style={{ '--n': i }}><strong>{s.name}</strong><p>{s.text}</p><span>{s.tools}</span></li>

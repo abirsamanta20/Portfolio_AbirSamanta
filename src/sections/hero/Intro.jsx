@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { intro } from './data.js'
-import { years } from './time.js'
+import { intro } from '../../data.js'
+import { years } from '../../utils/time.js'
 
 // Letters rise in one after another on load.
 function Name() {
@@ -61,9 +61,9 @@ export default function Intro() {
       <p className="position"><span>{intro.position}</span></p>
       <Focus />
       <p className="lead">
-        For <strong>{years(intro.since)}+ years</strong> at {intro.company}, I have tested web portals by hand and with{' '}
-        <a href="#skills">{intro.tools}</a>. I am <a href="#education">{intro.certified}</a>, and I also do{' '}
-        <a href="#projects">front-end work</a> on live sites and design visual content.
+        For <strong>{years(intro.since)}+ years</strong> at {intro.company}, {intro.business}, I have handled 3 websites and a portal from requirements
+        to reporting, testing by hand and with <a href="#skills">{intro.tools}</a>. I am <a href="#education">{intro.certified}</a>, and I also do{' '}
+        <a href="#projects">front-end design</a>.
       </p>
     </div>
   )
