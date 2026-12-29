@@ -4,6 +4,8 @@
 
 My portfolio website: experience, skills, live projects, education and certifications, with a working EDI to table converter and a small bug hunting game.
 
+**Live site: <https://abirsamanta20.github.io/Portfolio_AbirSamanta/>**
+
 ![Home page of the portfolio](docs/preview.webp)
 
 Built with React 19, Vite 8 and plain CSS. No UI library and no backend.
@@ -55,7 +57,9 @@ Nearly all text is in [`src/data.js`](src/data.js).
 
 ## Publish it
 
-Run `npm run build` and upload `dist/` to any static host. Paths are relative, so it also works from a sub-folder.
+Every push to `main` that passes the checks is published to GitHub Pages from the `gh-pages` branch. Do not edit that branch by hand.
+
+To host it elsewhere, run `npm run build` and upload `dist/` to any static host. Paths are relative, so it also works from a sub-folder.
 
 ## Credits
 
