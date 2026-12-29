@@ -34,7 +34,7 @@ export const nav = [
   ['contact', 'Contact'],
 ]
 
-export const ticker = ['Cypress', 'Selenium', 'Playwright', 'Robot Framework', 'Python', 'JavaScript', 'MongoDB', 'MySQL', 'Jira']
+export const ticker = ['Cypress', 'Selenium', 'Playwright', 'Robot Framework', 'Python', 'JavaScript', 'MySQL','MongoDB', 'Email marketing', 'Jira']
 
 // The results section. Durations are worked out from the dates.
 export const impact = {
